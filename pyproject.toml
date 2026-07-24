@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bottleneck"
+version = "0.1.0"
+description = "Instruments OpenAI-compatible LLM API calls to reveal where latency/cost actually goes."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx",
+]
+
+[project.scripts]
+bottleneck = "bottleneck.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["bottleneck*"]
